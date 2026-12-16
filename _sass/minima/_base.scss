@@ -527,6 +527,10 @@ strong {
 .bold-border {
   box-shadow: 0px 0px 2px $bold-color;
 }
+.round-border {
+  border-radius:0px 10px 10px 0px;
+  padding:10px;
+}
 
 .framed {
   box-shadow: 0px 0px 2px $bold-color;
