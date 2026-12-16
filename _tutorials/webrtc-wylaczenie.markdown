@@ -4,11 +4,11 @@ title: Wyłączanie WebRTC w różnych programach
 description: "Gdy nie chcemy być swatani."
 ---
 
-Ten samouczek uzupełnia mój [wpis na temat WebRTC]({% post_url 2023-11-05-webrtc %}){:.internal} -- standardu odpowiedzialnego głównie za wideorozmowy. Jednym z&nbsp;jego filarów jest odsunięcie pośrednika i&nbsp;komunikacja *peer-to-peer*, między użytkownikami.
+Ten samouczek uzupełnia mój [wpis na temat WebRTC]({% post_url 2023-11-05-webrtc %}){:.internal} -- standardu odpowiedzialnego głównie za wideorozmowy. Jednym z&nbsp;jego filarów jest bezpośrednia komunikacja między użytkownikami (*peer-to-peer*), bez udziału platformy pośredniczącej. Inaczej niż w&nbsp;przypadku np. wielu komunikatorów tekstowych.
 
-Problem w&nbsp;tym, że w&nbsp;ten sposób może łatwo dojść do ujawnienia prawdziwego adresu IP, chowanego na przykład za VPN-em. A&nbsp;to niedobre dla prywatności.
+Problem w&nbsp;tym, że w&nbsp;ten sposób może dojść do ujawnienia prawdziwego adresu IP, chowanego na przykład za VPN-em. A&nbsp;to niedobre dla prywatności.
 
-Niektórzy mogą łatać luki i&nbsp;testować VPN-y, aż dopasują rozwiązanie do siebie. Ale najprościej chyba po prostu wyłączyć WebRTC.  
+Niektórzy mogą łatać luki i&nbsp;testować VPN-y, aż zyskają pewność, że ich adres pozostaje ukryty. Ale czasem najprościej jest po prostu wyłączyć WebRTC.  
 Pokażę tutaj, w&nbsp;jaki sposób można to zrobić w&nbsp;różnych przeglądarkach i&nbsp;paru innych aplikacjach.
 
 {% include info.html
@@ -28,7 +28,7 @@ Dla codziennych użytkowników (jak rodzinka, której pomaga się ustawić elekt
   * [Vivaldi](#vivaldi)
   * [Firefox](#firefox)
   * [Tor Browser](#tor-browser)
-* [Wyłączanie w komunikatorach](#na-różnych-komunikatorach)
+* [Wyłączanie w&nbsp;komunikatorach](#na-różnych-komunikatorach)
   * [Signal](#signal)
   * [Telegram, Viber, Threema](#telegram-viber-threema)
   * [WhatsApp, Messenger, FaceTime](#whatsapp-messenger-facetime)
@@ -40,7 +40,7 @@ W przypadku przeglądarek praktycznie każda stronka, która doda do siebie odpo
 
 Ta łatwość to zagrożenie, ale z&nbsp;drugiej strony -- zaleta. Połączenie może otworzyć też stronka sprzyjająca prywatności. Po czym w&nbsp;przystępny sposób ostrzec użytkownika, że mu prawdziwe IP wystaje.
 
-Jedną z takich stronek jest [BrowserLeaks](https://browserleaks.com/webrtc), zawierająca wiele innych cennych informacji związanych z&nbsp;profilowaniem użytkowników. To jej użyję w&nbsp;tym przykładzie.  
+Jedną z&nbsp;takich stronek jest [BrowserLeaks](https://browserleaks.com/webrtc), zawierająca wiele innych cennych informacji związanych z&nbsp;profilowaniem użytkowników. To jej użyję w&nbsp;tym przykładzie.  
 A żeby nie było, że nie polecam alternatyw -- jest też [*ipleak.net*](https://ipleak.net).
 
 Gdy odwiedziłem powyższy link do BrowserLeaks przez Operę *bez* włączonego VPN-a czy innego pośrednika, to wyświetliło, że nie ma wycieku. 
@@ -116,7 +116,7 @@ W przypadku Firefoksa na komputerze musiałem wpisać w&nbsp;górny pasek przegl
 
 Aktywował się pasek wyszukiwania. Zacząłem wpisywać w&nbsp;niego `media.peerconnection.enabled`. Kiedy pojawiła się opcja o&nbsp;tej nazwie, to dwukrotnie ją kliknąłem, żeby zmienić `true` na `false`. Gotowe!
 
-W przypadku **mobilnego Firefoksa** trzeba było zamiast tego wpisać w górny pasek dość nietypową inkantację:
+W przypadku **mobilnego Firefoksa** trzeba było zamiast tego wpisać w&nbsp;górny pasek dość nietypową inkantację:
 
 ```
 chrome://geckoview/content/config.xhtml
@@ -129,7 +129,7 @@ Sposób dla mobilnego Firefoksa dostałem mailem od Czytelnika. Bardzo dziękuj�
 
 {% include info.html
 type="Ciekawostka"
-text="A co robi w pasku Firefoksa nazwa `chrome`, jak od konkurencyjnej przeglądarki?  
+text="A co robi w&nbsp;pasku Firefoksa nazwa `chrome`, jak od konkurencyjnej przeglądarki?  
 Jak się okazuje, to pojęcie ogólniejsze i&nbsp;starsze niż Chrome od Google'a. W&nbsp;żargonie twórców przeglądarek oznacza po prostu graficzny interfejs, „cienką warstwę chromu na wierzchu”."
 %}
 
@@ -187,7 +187,7 @@ Podobnie jak Signal, te komunikatory stosują *peer-to-peer* tylko między ludź
 Ale jeśli nie ufają infrastrukturze po drodze, to zawsze mogą wrócić do pośrednictwa serwerów.
 
 Zdam się na porady z&nbsp;podlinkowanego wyżej artykułu TechCrunch oraz drugiego, o&nbsp;[Telegramie](https://techcrunch.com/2023/10/19/telegram-is-still-leaking-user-ip-addresses-to-contacts).  
-Tłumaczenie moje, więc może nie zgadzać się co do litery. Ale sens powinien być zachowany.
+Tłumaczenie własne, bez sprawdzania polskich wersji, więc może nie być zgodne co do litery. Ale sens powinien być zachowany.
 
 * **Telegram**
 
@@ -203,9 +203,20 @@ Tłumaczenie moje, więc może nie zgadzać się co do litery. Ale sens powinien
 
 ### WhatsApp, Messenger, FaceTime
 
-Zarówno apki od Facebooka, jak i&nbsp;ta od Apple, nie dają użytkownikowi kontroli nad pośrednictwem. **Ujawniają adres IP i&nbsp;nie da się wyłączyć tej opcji**.
+{% include info.html
+type="Aktualizacja z&nbsp;2026 roku"
+text="W dniu publikacji tego samouczka aplikacje od koncernu Meta nie dawały możliwości maskowania adresu IP i&nbsp;puszczania danych przez własne serwery. Od tamtego czasu sytuacja zmieniła się jednak na lepsze."
+%}
 
-WhatsApp ponoć planuje to zmienić w&nbsp;bliższym czasie i&nbsp;dać możliwość wyłączenia połączeń *peer-to-peer*.  
-W przypadku Messengera brak możliwości oficjalnie potwierdził rzecznik, zmian nie ma w&nbsp;planie.
+W przypadku **Messengera** należy:
 
-Jeśli chodzi o&nbsp;Apple, nikt nie odpowiedział dziennikarzowi. Wyczytał za to ładne słówka o&nbsp;szyfrowaniu treści (które jest tu bez znaczenia, bo nie obejmuje IP).
+* wejść w&nbsp;ustawienia (zwykle najpierw ikona trzech kresek w&nbsp;dolnej części, potem kafelek podpisany `Ustawienia`);
+* wejść w&nbsp;zakładkę `Prywatność i bezpieczeństwo`;
+* wejść w&nbsp;zakładkę `Ochrona adresu IP w połączeniach` (powinna być na samym dole, pod nagłówkiem *Zaawansowane*);
+* włączyć opcję o&nbsp;nazwie niemal identycznej jak nazwa zakładki.
+
+**WhatsAppa** nie sprawdzałem osobiście, ale [internety sugerują](https://lifehacker.com/you-can-now-hide-your-ip-address-during-whatsapp-calls-1851007730), że można włączyć ukrywanie IP w&nbsp;niemal identyczny sposób jak na Messengerze: `Ustawienia`, potem `Prywatność`, potem `Zaawansowane` i&nbsp;opcja mówiąca coś o&nbsp;ochronie adresu IP.
+
+Jeśli chodzi o&nbsp;**FaceTime** od Apple, to nikt nie odpowiedział autorowi artykułu z&nbsp;2023 roku. Wyczytał tylko ładne słówka o&nbsp;szyfrowaniu treści -- bez znaczenia, bo nie obejmuje ono IP. Z&nbsp;kolei wpis z&nbsp;[oficjalnej strony Apple](https://support.apple.com/en-euro/guide/security/seca331c55cd/web) nadal (w&nbsp;2026 roku) mówi o&nbsp;połączeniu *peer-to-peer*, „jeśli tylko jest możliwe”.
+
+Zakładam zatem, że FaceTime pozostaje czarną owcą bez wbudowanej opcji ukrywania IP. Ale mogę się mylić, z&nbsp;jabłkowym światem niewiele mam wspólnego. 
