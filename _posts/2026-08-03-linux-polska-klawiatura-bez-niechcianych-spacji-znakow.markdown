@@ -455,5 +455,43 @@ Warto o&nbsp;tym pamiętać, gdyby wydawało się, że nowy układ nie działa. 
 
 {% include details-end.html %}
 
+{% include details.html summary="Arch + Hyprland" %}
+
+W przypadku Hyprlanda wystarczy edytować plik konfiguracyjny
+`~/.config/hypr/hyprland.lua`.
+
+Odnajdujemy sekcję `input` i zmieniamy wartości dwóch parametrów:
+
+```lua
+hl.config({
+    input = {
+        kb_layout  = "pl",
+        kb_variant = "intl",
+    },
+})
+```
+
+Pierwszy parametr odpowiada za układ klawiatury, drugi za jego
+wariant. W ten sposób otrzymujemy wspomniany wcześniej układ
+`pl+intl`.
+
+Listę wszystkich wariantów polskiego układu klawiatury można
+wyświetlić za pomocą polecenia:
+
+```bash
+grep 'xkb_symbols "' /usr/share/X11/xkb/symbols/pl
+```
+
+Nazwy umieszczone w cudzysłowach odpowiadają wartościom,
+które można przypisać do parametru `kb_variant`.
+
+Po zapisaniu pliku konfigurację można przeładować poleceniem:
+
+```bash
+hyprctl reload
+```
+
+{% include details-end.html %}
+
 Na tym kończę wpis. Mam nadzieję, że choć parę osób uwolnię od klawiaturowych przeszkadzajek. Oby nasze teksty tworzone na Linuksie wyróżniały się jakością, a&nbsp;nie dziwnymi znakami :smile:
 
